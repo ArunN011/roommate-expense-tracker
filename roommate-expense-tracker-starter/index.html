@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roommate Expense Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Roommate Expense Tracker</h1>
+      <p>Apt 4B shared bills, splits, and running balances</p>
+    </div>
+    <div class="topbar-controls">
+      <span id="status-pill" class="status-pill mock">In-Memory Mock</span>
+      <button id="toggle-inspector-btn" type="button">Inspect Database</button>
+    </div>
+  </header>
+
+  <div id="alert-banner" class="banner hidden" role="status">
+    <span id="alert-text"></span>
+    <button id="dismiss-alert-btn" type="button" class="small">Dismiss</button>
+  </div>
+
+  <main class="layout">
+    <aside>
+      <section class="card">
+        <div class="card-header">
+          <h2>Roommates &amp; Balances</h2>
+          <span id="roommate-count" class="count-badge">0</span>
+        </div>
+        <div id="roommates-list" class="list"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Add a Roommate</h2>
+        </div>
+        <form id="roommate-form" class="form-grid" novalidate>
+          <div>
+            <label for="rm-name">Name</label>
+            <input id="rm-name" name="name" placeholder="e.g. Sam Chen" />
+          </div>
+          <div>
+            <label for="rm-email">Email</label>
+            <input id="rm-email" name="email" type="email" placeholder="sam@apt4b.example" />
+          </div>
+          <div>
+            <label for="rm-room">Room label</label>
+            <input id="rm-room" name="room_label" placeholder="e.g. Room D" />
+          </div>
+          <button type="submit" class="primary">Add Roommate</button>
+        </form>
+      </section>
+    </aside>
+
+    <section>
+      <div class="card">
+        <div class="card-header">
+          <h2>Log a Shared Expense</h2>
+        </div>
+        <form id="expense-form" class="form-grid" novalidate>
+          <div class="form-row">
+            <div>
+              <label for="exp-desc">Description</label>
+              <input id="exp-desc" name="description" placeholder="e.g. Wi-Fi Bill" />
+            </div>
+            <div>
+              <label for="exp-category">Category</label>
+              <input id="exp-category" name="category" placeholder="e.g. Utilities, Groceries" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="exp-payer">Paid by</label>
+              <select id="exp-payer" name="paid_by"></select>
+            </div>
+            <div>
+              <label for="exp-amount">Total amount ($)</label>
+              <input id="exp-amount" name="amount" type="number" step="0.01" placeholder="60.00" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="exp-date">Date</label>
+              <input id="exp-date" name="expense_date" type="date" />
+            </div>
+            <div>
+              <label>Split equally among</label>
+              <div id="split-checkboxes" class="split-checks"></div>
+            </div>
+          </div>
+          <button type="submit" class="primary">Add Expense</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Shared Expenses</h2>
+          <span id="expense-count" class="count-badge">0</span>
+        </div>
+        <div id="expenses-list" class="list"></div>
+      </div>
+    </section>
+  </main>
+
+  <section id="inspector-section" class="inspector hidden" aria-label="Database Inspector">
+    <div class="inspector-box">
+      <div class="inspector-head">
+        <div>
+          <h2>Database Inspector (Live Tables)</h2>
+          <div id="inspector-meta" class="inspector-sub">Showing current stored rows</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="refresh-inspector-btn" type="button" class="small">Refresh Tables</button>
+          <button id="close-inspector-btn" type="button" class="small">Hide</button>
+        </div>
+      </div>
+      <div id="inspector-log" class="inspector-log">Ready.</div>
+      <div id="inspector-tables" class="inspector-tables"></div>
+      <p class="inspector-note">
+        Demo DB Inspector: shows raw rows so you and reviewers can verify how tables, primary keys, and foreign keys behave in real time. Use made-up data only — never expose raw database tables publicly in an app with real user data.
+      </p>
+    </div>
+  </section>
+
+  <!-- Supabase JS client (loaded from CDN so no build step is needed) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
